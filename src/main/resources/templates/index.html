@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes</title>
+
+  <style>
+    body {
+      max-width: 700px;
+      margin: 40px auto;
+      background-color: darkkhaki;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      margin-top: 8px;
+    }
+
+    .note {
+      border: 1px solid #ddd;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+    }
+
+    textarea[readonly] {
+      border: none;
+      background: transparent;
+      resize: none;
+      outline: none;
+    }
+
+    button {
+      margin-top: 6px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Notes</h1>
+
+<form method="post" action="/notes">
+  <textarea name="text" placeholder="New Note:" required></textarea>
+  <br>
+  <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<div th:each="note : ${notes}" class="note">
+
+  <form th:action="@{/notes/{id}/edit(id=${note.id})}" method="post">
+    <textarea name="text" readonly required>[[${note.text}]]</textarea>
+
+    <br>
+
+    <button type="button" onclick="enableEdit(this)">Edit</button>
+    <button type="submit" style="display: none;">Save</button>
+  </form>
+
+  <form th:action="@{/notes/{id}/delete(id=${note.id})}" method="post">
+    <button type="submit">Delete</button>
+  </form>
+
+</div>
+
+<script>
+  function enableEdit(editButton) {
+    const form = editButton.closest("form");
+    const textarea = form.querySelector("textarea");
+    const saveButton = form.querySelector("button[type='submit']");
+
+    textarea.removeAttribute("readonly");
+    textarea.focus();
+
+    editButton.style.display = "none";
+    saveButton.style.display = "inline-block";
+  }
+</script>
+
+</body>
+</html>
